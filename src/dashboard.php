@@ -1,3 +1,34 @@
+<?php
+require 'db.php';
+$pdo = get_db();
+
+$user_id = 1; // temporary until Hassan's login sets $_SESSION['user_id']
+$message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $situation          = $_POST['situation'];
+    $mood_before        = $_POST['mood_before'];
+    $thought            = $_POST['thought'];
+    $facts_for          = $_POST['facts_for'];
+    $facts_against      = $_POST['facts_against'];
+    $bigger_picture     = $_POST['bigger_picture'];
+    $mood_after         = $_POST['mood_after'];
+    $alternative_action = $_POST['alternative_action'];
+    $is_draft           = ($_POST['action'] === 'draft') ? 1 : 0;
+
+    // INSECURE (SQL injection):
+    $sql = "INSERT INTO entries
+            (user_id, situation, mood_before, thought, facts_for, facts_against,
+             bigger_picture, mood_after, alternative_action, is_draft)
+            VALUES
+            ($user_id, '$situation', $mood_before, '$thought', '$facts_for', '$facts_against',
+             '$bigger_picture', $mood_after, '$alternative_action', $is_draft)";
+
+    $pdo->exec($sql);
+    
+$message = "Entry saved.";}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +38,7 @@
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
     <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body> 
     <header>
         <nav>
             <ul class="navbar">
@@ -90,12 +121,22 @@
                 <textarea id="alternative_action" name="alternative_action" placeholder="Describe your next steps..."></textarea>
             </div>
 
-        <button type="submit" name="action" value="draft" class="btn">Add New Entry</button>
-        <button type="submit" name="action" value="continue" class="btn">Continue ></button>
+       <div class="buttons">
+    <button type="submit" name="action" value="draft" class="btn">Save as draft</button>
+    <button type="submit" name="action" value="continue" class="btn">Continue &gt;</button>
+</div>
         
+    </div>
     </div>
 </form>
 
-   <script src="assets/script.js"> defer></script> 
+<a href="entries.php">View Past Entries</a>
+
+<script src="assets/script.js" defer></script>
 </body>
+
+<?php if ($message): ?>
+    <p><?= $message ?></p>
+<?php endif; ?>
+
 </html>
