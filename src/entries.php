@@ -1,0 +1,48 @@
+<?php
+require 'db.php';
+$pdo = get_db();
+
+// INSECURE (IDOR): trusts the user id from the URL instead of the session
+$user_id = $_GET['user_id'] ?? 1;
+
+// INSECURE (SQL injection): the URL value goes straight into the query
+$sql = "SELECT * FROM entries WHERE user_id = $user_id ORDER BY created_at DESC";
+$rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+?> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Entries</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <a href="dashboard.php">Back to dashboard</a>
+    <h1>Past entries</h1>
+
+<?php if (empty($rows)): ?>
+    <p>No entries yet.</p>
+<?php endif; ?>
+
+    <?php foreach ($rows as $row): ?>
+        <div class="entry">
+            <p><?= $row['created_at'] ?><?= $row['is_draft'] ? ' (draft)' : '' ?></p>
+            <h3>What happened?</h3>
+            <!-- INSECURE (XSS): output is printed without escaping -->
+            <p><?= $row['situation'] ?></p>
+            <h3>What went through your mind?</h3>
+            <p><?= $row['thought'] ?></p>
+            <h3>Bigger picture</h3>
+            <p><?= $row['bigger_picture'] ?></p>
+            <h3>Facts that support the thought</h3>
+            <p><?= $row['facts_for'] ?></p>
+            <h3>Facts that contradict the thought</h3>
+            <p><?= $row['facts_against'] ?></p>
+            <h3>What could you do differently?</h3>
+            <p><?= $row['alternative_action'] ?></p>
+            <p>Mood: <?= $row['mood_before'] ?> → <?= $row['mood_after'] ?></p>
+        </div>
+    <?php endforeach; ?>
+</body>
+</html>
