@@ -10,3 +10,20 @@ CREATE TABLE users (
 );
 
 INSERT INTO users (user, pass) VALUES ('John', 'bishnu');
+
+-- Entries table for the Thought Log dashboard (dashboard.php / entries.php)
+
+CREATE TABLE IF NOT EXISTS entries (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    situation TEXT,
+    mood_before TINYINT,
+    thought TEXT,
+    facts_for TEXT,
+    facts_against TEXT,
+    bigger_picture TEXT,
+    mood_after TINYINT,
+    alternative_action TEXT,
+    is_draft TINYINT(1) DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
