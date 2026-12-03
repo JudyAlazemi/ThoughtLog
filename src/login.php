@@ -12,7 +12,7 @@ $row = $pdo->query($sql)->fetch(PDO::FETCH_ASSOC);
 
 if ($row) {
     $_SESSION['user'] = $row['user'];
-    header('Location: results.php');
+    header('Location: dashboard.php');
     exit;
 }
 

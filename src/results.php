@@ -10,7 +10,7 @@ if (empty($_SESSION['user'])) {
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Teaser — Welcome</title>
+    <title>welcome.</title>
     <style>
         body { font-family: system-ui, sans-serif; max-width: 400px; margin: 80px auto; line-height: 1.6; }
     </style>
