@@ -8,7 +8,7 @@ $user_id = $_GET['user_id'] ?? 1;
 // INSECURE (SQL injection): the URL value goes straight into the query
 $sql = "SELECT * FROM entries WHERE user_id = $user_id ORDER BY created_at DESC";
 $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-?>
+?> 
 <!DOCTYPE html>
 <html lang="en">
 <head>
