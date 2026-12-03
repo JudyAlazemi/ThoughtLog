@@ -11,6 +11,8 @@ CREATE TABLE users (
 
 INSERT INTO users (user, pass) VALUES ('John', 'bishnu');
 
+-- Entries table for the Thought Log dashboard (dashboard.php / entries.php)
+
 CREATE TABLE IF NOT EXISTS entries (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
