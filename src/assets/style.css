@@ -86,10 +86,20 @@ button:hover {
 
 /* ---- Dashboard form (your pages) ---- */
 
-.form {
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 1rem;
+.container-dashboard {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+}
+
+.form-dashboard {
+    max-width: 650px;
+    width: 100%;
+    margin: 0;
+    padding: 2.5rem 3rem;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
 
 .form-body {
@@ -176,28 +186,18 @@ input[type="range"]::-moz-range-thumb {
     color: #6c9bd1;
 }
 
-.btn {
-    padding: 0.6rem 2rem;
-    border-radius: 999px;
-    border: 2px solid var(--accent-color);
-    background: var(--accent-color);
-    color: white;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-a.btn {
-    text-decoration: none;
-    display: inline-block;
-    text-align: center;
-    background: transparent;
-    color: var(--accent-color);
-}
-
 .buttons {
     display: flex;
     justify-content: center;
     gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn, a.btn {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* ---- Menu dropdown (shared) ---- */
@@ -215,7 +215,7 @@ a.btn {
     position: absolute;
     right: 0;
     top: 100%;
-    margin-top: 0.3rem;
+    margin-top: 0.5rem;
     background: var(--base-color);
     border: 1px solid var(--accent-color);
     border-radius: 8px;
@@ -223,6 +223,7 @@ a.btn {
     padding: 0.5rem 0;
     min-width: 160px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 10;
 }
 
 .menu-dropdown.open {
@@ -231,7 +232,7 @@ a.btn {
 
 .menu-dropdown a {
     display: block;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 1.2rem;
     color: var(--primary-color);
     text-decoration: none;
 }
