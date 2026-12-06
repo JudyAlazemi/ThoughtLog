@@ -43,7 +43,8 @@ $message = "Entry saved.";}
         <nav>
             <ul class="navbar">
                 <li><img src="assets/images/logo.png" id=logo alt="Thought Log logo" /> </li>
-                <li><img src="assets/images/menu.png" id=menu alt="Menu button" /> </li>
+                <li style="margin-left: auto; margin-right: 20px;"> <img src="assets/images/menu.png" id=menu alt="Menu button" /> </li>
+                <li><a href="logout.php" class="btn">Log out</a></li>
             </ul>
         </nav>
 </header>
