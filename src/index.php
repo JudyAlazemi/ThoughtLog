@@ -1,6 +1,6 @@
 <?php session_start(); ?>
 <!DOCTYPE html>
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/style.css">
 
 <html>
 <head>

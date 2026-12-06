@@ -1,8 +1,9 @@
 <?php
+session_start();
 require 'db.php';
 $pdo = get_db();
 
-$user_id = 1; // temporary until Hassan's login sets $_SESSION['user_id']
+$user_id = $_SESSION['user_id'];
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

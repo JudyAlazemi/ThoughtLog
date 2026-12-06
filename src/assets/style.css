@@ -1,9 +1,14 @@
+:root {
+    --base-color: #f2efe5;
+    --primary-color: #2b2a3d;
+    --accent-color: #6b57d0;
+}
+
 @font-face {
     font-family: 'Inclusive Sans';
     src: url('fonts/InclusiveSans-Regular.ttf');
     font-weight: 400;
 }
-
 
 @font-face {
     font-family: 'Inclusive Sans';
@@ -12,9 +17,55 @@
 }
 
 body {
-   font-family: 'Inclusive Sans', sans-serif;
-   background-color: #f2efe5;
+    font-family: 'Inclusive Sans', sans-serif;
+    background-color: var(--base-color);
+    color: var(--primary-color);
 }
+
+h1 {
+    text-align: center;
+}
+
+/* ---- Login / register / etc. (Hassan's pages) ---- */
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 300px;
+    margin: 30px auto;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 999px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--accent-color);
+    color: var(--base-color);
+    border: 2px solid var(--accent-color);
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--base-color);
+}
+
+.error {
+    text-align: center;
+    color: red;
+}
+
+/* ---- Navbar (shared) ---- */
 
 .navbar {
     list-style-type: none;
@@ -32,6 +83,8 @@ body {
 #menu {
     height: 50px;
 }
+
+/* ---- Dashboard form (your pages) ---- */
 
 .form {
     max-width: 500px;
@@ -117,6 +170,7 @@ input[type="range"]::-moz-range-thumb {
     font-size: 0.75rem;
     margin: 0 0 1rem;
 }
+
 .form-comment {
     text-align: center;
     color: #6c9bd1;
@@ -125,8 +179,8 @@ input[type="range"]::-moz-range-thumb {
 .btn {
     padding: 0.6rem 2rem;
     border-radius: 999px;
-    border: 2px solid #6b57d0;
-    background: #6b57d0;
+    border: 2px solid var(--accent-color);
+    background: var(--accent-color);
     color: white;
     font-family: inherit;
     cursor: pointer;
@@ -134,7 +188,7 @@ input[type="range"]::-moz-range-thumb {
 
 .btn[value="draft"] {
     background: transparent;
-    color: #6b57d0;
+    color: var(--accent-color);
 }
 
 .buttons {
