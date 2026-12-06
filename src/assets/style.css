@@ -199,3 +199,43 @@ a.btn {
     justify-content: center;
     gap: 1rem;
 }
+
+/* ---- Menu dropdown (shared) ---- */
+
+.menu-container {
+    position: relative;
+}
+
+#menu {
+    cursor: pointer;
+}
+
+.menu-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 0.3rem;
+    background: var(--base-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    list-style: none;
+    padding: 0.5rem 0;
+    min-width: 160px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.menu-dropdown.open {
+    display: block;
+}
+
+.menu-dropdown a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.menu-dropdown a:hover {
+    color: var(--accent-color);
+}

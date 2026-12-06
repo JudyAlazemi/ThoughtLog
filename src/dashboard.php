@@ -40,14 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body> 
-    <header>
-        <nav>
-            <ul class="navbar">
-                <li><img src="assets/images/logo.png" id=logo alt="Thought Log logo" /> </li>
-                <li><img src="assets/images/menu.png" id=menu alt="Menu button" /> </li>
-            </ul>
-        </nav>
-</header>
+
+<?php include 'nav.php'; ?>
+
 <form method="post" action="dashboard.php">
 <div class="container">
     <div class="form">
@@ -131,11 +126,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </form>
 
+<script src="assets/nav.js" defer></script>
 <script src="assets/script.js" defer></script>
-</body>
 
 <?php if ($message): ?>
     <p><?= $message ?></p>
 <?php endif; ?>
+
+</body>
 
 </html>

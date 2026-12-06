@@ -18,6 +18,8 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+
+<?php include 'nav.php'; ?>
     <a href="dashboard.php">Back to dashboard</a>
     <h1>Past entries</h1>
 
@@ -44,5 +46,8 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
             <p>Mood: <?= $row['mood_before'] ?> → <?= $row['mood_after'] ?></p>
         </div>
     <?php endforeach; ?>
+
+    <script src="assets/nav.js" defer></script>
+
 </body>
 </html>
