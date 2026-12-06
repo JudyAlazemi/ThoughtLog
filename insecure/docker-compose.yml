@@ -1,3 +1,5 @@
+
+name: thoughtlog-insecure-coursework
 services:
   web:
     build: .
