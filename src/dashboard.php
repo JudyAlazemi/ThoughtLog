@@ -15,9 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $bigger_picture     = $_POST['bigger_picture'];
     $mood_after         = $_POST['mood_after'];
     $alternative_action = $_POST['alternative_action'];
-    $is_draft           = ($_POST['action'] === 'draft') ? 1 : 0;
+    $is_draft           = 0;
 
-    // INSECURE (SQL injection):
     $sql = "INSERT INTO entries
             (user_id, situation, mood_before, thought, facts_for, facts_against,
              bigger_picture, mood_after, alternative_action, is_draft)
@@ -26,8 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              '$bigger_picture', $mood_after, '$alternative_action', $is_draft)";
 
     $pdo->exec($sql);
-    
-$message = "Entry saved.";}
+
+    $message = "Entry saved.";
+}
 ?>
 
 <!DOCTYPE html>
@@ -122,16 +122,14 @@ $message = "Entry saved.";}
                 <textarea id="alternative_action" name="alternative_action" placeholder="Describe your next steps..."></textarea>
             </div>
 
-       <div class="buttons">
-    <button type="submit" name="action" value="draft" class="btn">Save as draft</button>
-    <button type="submit" name="action" value="continue" class="btn">Continue &gt;</button>
-</div>
-        
+          <div class="buttons">
+        <a href="entries.php" class="btn">View Past Entries</a>
+        <button type="submit" name="action" value="continue" class="btn">Continue &gt;</button>
+    </div>
+
     </div>
     </div>
 </form>
-
-<a href="entries.php">View Past Entries</a>
 
 <script src="assets/script.js" defer></script>
 </body>
