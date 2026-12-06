@@ -17,10 +17,40 @@ ThoughtLog is web app developed as part of the CS3SP group project.
 
 ## Features
 
-### Login page
+### Hassan Mohammed pages:
+- confirmpassword.php
+- db.php
+- forgot-password.php
+- index.php
+- login.php
+- logout.php
+- login.php
+- register.php
+- reset-password.php
+- results.php
+- verify-email.php
 
-### Personal space page
+- Dockerfile
+- php.ini
+- .env
+- docker-compose.yml
+- setup.sql
+- style.css
+
+### Judy Alazemi pages:
+- dashboard.php
+- entries.php
+- profile.php
+- nav.php
+
+- designed images using Adobe Express
+- designed web app style using Figma
+
+- nav.js
+- script.js
+- style.css
+- setup.sql
 
 
-### Past entries page
+
 

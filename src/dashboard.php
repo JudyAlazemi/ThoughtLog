@@ -44,8 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php include 'nav.php'; ?>
 
 <form method="post" action="dashboard.php">
-<div class="container">
-    <div class="form">
+<div class="container-dashboard">
+    <div class="form-dashboard">
 
 
         <div class="form-body">

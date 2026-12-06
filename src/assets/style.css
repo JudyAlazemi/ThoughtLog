@@ -20,6 +20,10 @@ body {
     font-family: 'Inclusive Sans', sans-serif;
     background-color: var(--base-color);
     color: var(--primary-color);
+     min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 h1 {
@@ -28,7 +32,7 @@ h1 {
 
 /* ---- Login / register / etc. (Hassan's pages) ---- */
 
-form {
+.auth-form {
     display: flex;
     flex-direction: column;
     max-width: 300px;
@@ -84,22 +88,20 @@ button:hover {
     height: 50px;
 }
 
-/* ---- Dashboard form (your pages) ---- */
+/* ---- Dashboard form ---- */
 
 .container-dashboard {
+    flex: 1;    
     display: flex;
     justify-content: center;
-    padding: 3rem 1rem;
+    padding: 2rem;
 }
 
 .form-dashboard {
-    max-width: 650px;
+    max-width: 2000px;
     width: 100%;
-    margin: 0;
-    padding: 2.5rem 3rem;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    margin: 0 auto;
+    padding: 2.5rem 4rem;
 }
 
 .form-body {
@@ -194,10 +196,18 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .btn, a.btn {
+    padding: 0.6rem 2rem;
+    border-radius: 999px;
+    border: 2px solid var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
 }
 
 /* ---- Menu dropdown (shared) ---- */
@@ -238,5 +248,66 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .menu-dropdown a:hover {
+    color: var(--accent-color);
+}
+
+/* ---- Entries ---- */
+
+.entries-wrapper {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.entries-wrapper h1 {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 700px;
+}
+
+.entry {
+    background: var(--accent-color);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.entry summary {
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.entry summary::-webkit-details-marker {
+    display: none;
+}
+
+.entry[open] summary {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.entry-body {
+    background: white;
+    color: var(--primary-color);
+    padding: 1.5rem;
+}
+
+.entry-body h3 {
+    margin: 1rem 0 0.3rem;
+}
+
+.entry-body h3:first-child {
+    margin-top: 0;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: auto;
+    padding-top: 2rem;
     color: var(--accent-color);
 }
