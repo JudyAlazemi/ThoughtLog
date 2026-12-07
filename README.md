@@ -9,22 +9,54 @@ Group members:
 
 ## Table of contents
 1. Project Overview
-2. Features
+2. Prerequisites
+3. How to Run
+4. Default Login
+5. Project Structure
+6. Shared files
+7. Hassan Mohammed's pages
+8. Judy Alazemi's pages
 
+...
 
 ## Project Overview
 ThoughtLog is web app developed as part of the CS3SP group project.
 
-## Features
+## Prerequisites
+- Docker Desktop installed and running
 
-### Hassan Mohammed pages:
-- confirmpassword.php
+## How to Run
+1. Clone/download this repository.
+2. From the project root (where `docker-compose.yml` is), run: 'docker compose up -d --build'
+
+3. Open the app at: http://localhost:8080/index.php
+4. Open phpMyAdmin at: http://localhost:8081
+   - Username: `student`
+   - Password: `student`
+5. If the `entries` table doesn't exist yet, open phpMyAdmin, select `app_db`, go to the SQL tab, paste in `setup.sql`, and click Go.
+
+## Default Login
+A seeded test user is available:
+- Username: `John`
+- Password: `bishnu`
+
+## Project Structure
+- `src/` — the application's PHP, CSS and JS files
+- `web/` — Dockerfile and php.ini for the PHP/Apache container
+- `docker-compose.yml` — defines the web, database and phpMyAdmin containers
+- `setup.sql` — creates the `users` and `entries` tables
+- `.env` — database name/credentials used by docker-compose
+
+## Shared files
+`style.css` and `setup.sql` were developed collaboratively by both group members.
+
+## Hassan Mohammed's pages:
+- confirm-password.php
 - db.php
 - forgot-password.php
 - index.php
 - login.php
 - logout.php
-- login.php
 - register.php
 - reset-password.php
 - results.php
@@ -34,10 +66,8 @@ ThoughtLog is web app developed as part of the CS3SP group project.
 - php.ini
 - .env
 - docker-compose.yml
-- setup.sql
-- style.css
 
-### Judy Alazemi pages:
+## Judy Alazemi's pages:
 - dashboard.php
 - entries.php
 - profile.php
@@ -48,7 +78,10 @@ ThoughtLog is web app developed as part of the CS3SP group project.
 
 - nav.js
 - script.js
+- nav.js
+- script.js
 - style.css
+
 - setup.sql
 
 
