@@ -20,6 +20,14 @@ if (!$entry) {
     exit;
 }
 
+$mood_labels = [
+    1 => ["Awful", "Struggling, very distressed"],
+    2 => ["Low", "Tired, low spirits"],
+    3 => ["Okay", "Neutral, getting by"],
+    4 => ["Good", "Steady, mostly okay"],
+    5 => ["Great", "Excited, energised"]
+];
+
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
