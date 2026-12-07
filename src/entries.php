@@ -31,7 +31,10 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         <?php $total = count($rows); ?>
         <?php foreach ($rows as $index => $row): ?>
             <details class="entry">
-                <summary>
+
+            <a href="edit_entry.php?id=<?= $row['id'] ?>" class="btn">Edit</a>
+            
+            <summary>
                     Entry <?= $total - $index ?> · <?= $row['created_at'] ?><?= $row['is_draft'] ? ' (draft)' : '' ?>
                 </summary>
                 <div class="entry-body">
@@ -55,6 +58,12 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 
                     <p>Mood: <?= $row['mood_before'] ?> → <?= $row['mood_after'] ?></p>
                 </div>
+
+                <form method="post" action="delete_entry.php" onsubmit="return confirm('Delete this entry?');">
+    <input type="hidden" name="id" value="<?= $row['id'] ?>">
+    <button type="submit" class="btn">Delete</button>
+</form>
+
             </details>
         <?php endforeach; ?>
 
