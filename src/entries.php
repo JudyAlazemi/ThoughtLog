@@ -18,31 +18,51 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <a href="dashboard.php">Back to dashboard</a>
-    <h1>Past entries</h1>
 
-<?php if (empty($rows)): ?>
-    <p>No entries yet.</p>
-<?php endif; ?>
+<?php include 'nav.php'; ?>
+<div class="container-dashboard">
+    <div class="entries-wrapper">
+        <h1>Past entries</h1>
 
-    <?php foreach ($rows as $row): ?>
-        <div class="entry">
-            <p><?= $row['created_at'] ?><?= $row['is_draft'] ? ' (draft)' : '' ?></p>
-            <h3>What happened?</h3>
-            <!-- INSECURE (XSS): output is printed without escaping -->
-            <p><?= $row['situation'] ?></p>
-            <h3>What went through your mind?</h3>
-            <p><?= $row['thought'] ?></p>
-            <h3>Bigger picture</h3>
-            <p><?= $row['bigger_picture'] ?></p>
-            <h3>Facts that support the thought</h3>
-            <p><?= $row['facts_for'] ?></p>
-            <h3>Facts that contradict the thought</h3>
-            <p><?= $row['facts_against'] ?></p>
-            <h3>What could you do differently?</h3>
-            <p><?= $row['alternative_action'] ?></p>
-            <p>Mood: <?= $row['mood_before'] ?> → <?= $row['mood_after'] ?></p>
-        </div>
-    <?php endforeach; ?>
+        <?php if (empty($rows)): ?>
+            <p>No entries yet.</p>
+        <?php endif; ?>
+
+        <?php $total = count($rows); ?>
+        <?php foreach ($rows as $index => $row): ?>
+            <details class="entry">
+                <summary>
+                    Entry <?= $total - $index ?> · <?= $row['created_at'] ?><?= $row['is_draft'] ? ' (draft)' : '' ?>
+                </summary>
+                <div class="entry-body">
+                    <h3>What happened?</h3>
+                    <p><?= $row['situation'] ?></p>
+
+                    <h3>What went through your mind?</h3>
+                    <p><?= $row['thought'] ?></p>
+
+                    <h3>Facts that support the thought</h3>
+                    <p><?= $row['facts_for'] ?></p>
+
+                    <h3>Facts that contradict the thought</h3>
+                    <p><?= $row['facts_against'] ?></p>
+
+                    <h3>Bigger picture</h3>
+                    <p><?= $row['bigger_picture'] ?></p>
+
+                    <h3>What could you do differently?</h3>
+                    <p><?= $row['alternative_action'] ?></p>
+
+                    <p>Mood: <?= $row['mood_before'] ?> → <?= $row['mood_after'] ?></p>
+                </div>
+            </details>
+        <?php endforeach; ?>
+
+        <a href="dashboard.php" class="back-link">Back to dashboard</a>
+    </div>
+</div>
+
+    <script src="assets/nav.js" defer></script>
+
 </body>
 </html>

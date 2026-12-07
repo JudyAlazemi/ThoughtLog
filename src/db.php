@@ -3,6 +3,8 @@
 // Same pattern as src/index.php — host is always 'db', the service name
 // from docker-compose.yml, not 'localhost'.
 
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 function get_db(): PDO
 {
     $host   = 'db';

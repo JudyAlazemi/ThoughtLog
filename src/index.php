@@ -1,11 +1,11 @@
 <?php session_start(); ?>
 <!DOCTYPE html>
-    <link rel="stylesheet" href="assets/style.css">
-
 <html>
 <head>
     <meta charset="UTF-8">
     <title> Login</title>
+        <link rel="stylesheet" href="assets/style.css">
+
     
 </head>
 <body>
@@ -15,8 +15,7 @@
         <div class="error">Invalid username or password.</div>
     <?php endif; ?>
 
-    <form action="login.php" method="post">
-        <label for="user">Username</label>
+<form action="login.php" method="post" class="auth-form">
         <input type="text" id="user" name="user" required autofocus>
 
         <label for="pass">Password</label>
