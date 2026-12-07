@@ -311,3 +311,25 @@ input[type="range"]::-moz-range-thumb {
     padding-top: 2rem;
     color: var(--accent-color);
 }
+
+.entry-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.entry-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.btn-small {
+    padding: 0.4rem 1.2rem;
+    font-size: 0.85rem;
+}
+
+.btn-delete {
+    background: transparent;
+    color: #c0392b;
+    border-color: #c0392b;
+}

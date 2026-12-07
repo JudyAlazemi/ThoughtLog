@@ -58,13 +58,13 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
                     <p>Mood: <?= $row['mood_before'] ?> → <?= $row['mood_after'] ?></p>
                 </div>
 
-                            <a href="edit_entry.php?id=<?= $row['id'] ?>" class="btn">Edit</a>
-
-
-                <form method="post" action="delete_entry.php" onsubmit="return confirm('Delete this entry?');">
-    <input type="hidden" name="id" value="<?= $row['id'] ?>">
-    <button type="submit" class="btn">Delete</button>
-</form>
+<div class="entry-actions">
+    <a href="edit_entry.php?id=<?= $row['id'] ?>" class="btn btn-small">Edit</a>
+    <form method="post" action="delete_entry.php" onsubmit="return confirm('Delete this entry?');">
+        <input type="hidden" name="id" value="<?= $row['id'] ?>">
+        <button type="submit" class="btn btn-small btn-delete">Delete</button>
+    </form>
+</div>
 
             </details>
         <?php endforeach; ?>
