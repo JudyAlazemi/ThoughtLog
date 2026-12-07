@@ -67,14 +67,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <textarea id="situation" name="situation" required><?= htmlspecialchars($entry['situation']) ?></textarea>
         </div>
 
-        <div class="q2 question">
-            <label for="mood_before">Mood Before</label>
-            <select id="mood_before" name="mood_before" required>
-                <?php foreach (range(1, 10) as $i): ?>
-                    <option value="<?= $i ?>" <?= $entry['mood_before'] == $i ? 'selected' : '' ?>><?= $i ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
+<div class="q2">
+    <label for="mood_before">How are you feeling right now?</label>
+    <h2 id="mood_before_title"><?= $mood_labels[$entry['mood_before']][0] ?></h2>
+    <p id="mood_before_description"><?= $mood_labels[$entry['mood_before']][1] ?></p>
+    <input type="range" id="mood_before" name="mood_before" min="1" max="5" step="1" value="<?= $entry['mood_before'] ?>">
+
+    <ul class="mood_labels">
+        <li>Awful</li>
+        <li>Low</li>
+        <li>Okay</li>
+        <li>Good</li>
+        <li>Great</li>
+    </ul>
+</div>
 
         <div class="q3 question">
             <label for="thought">What went through your mind?</label>
@@ -82,35 +88,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>  
 
         <div class="q4 question">
-            <label for="facts_for">Facts that support the thought</label>
+            <label for="facts_for">What facts do you have that support the unhelpful thought?</label>
             <textarea id="facts_for" name="facts_for" required><?= htmlspecialchars($entry['facts_for']) ?></textarea>
         </div>
 
         <div class="q5 question">
-            <label for="facts_against">Facts that contradict the thought</label>
+            <label for="facts_against">What facts do you have that contradict the unhelpful thought?</label>
             <textarea id="facts_against" name="facts_against" required><?= htmlspecialchars($entry['facts_against']) ?></textarea>
         </div>
 
         <div class="q6 question">
-            <label for="bigger_picture">Bigger picture</label>
+            <label for="bigger_picture">What is a more balanced thought?</label>
             <textarea id="bigger_picture" name="bigger_picture" required><?= htmlspecialchars($entry['bigger_picture']) ?></textarea>
         </div>
 
         <div class="q7 question">
-            <label for="mood_after">Mood After</label>
-            <select id="mood_after" name="mood_after" required>
-                <?php foreach (range(1, 10) as $i): ?>
-                    <option value="<?= $i ?>" <?= $entry['mood_after'] == $i ? 'selected' : '' ?>><?= $i ?></option>
-                <?php endforeach; ?>
-            </select>
+            <label for="mood_after">How do you feel now?</label>
+            <h2 id="mood_after_title"><?= $mood_labels[$entry['mood_after']][0] ?></h2>
+            <p id="mood_after_description"><?= $mood_labels[$entry['mood_after']][1] ?></p>
+            <input type="range" id="mood_after" name="mood_after" min="1" max="5" step="1" value="<?= $entry['mood_after'] ?>">
+
+            <ul class="mood_labels">
+                <li>Awful</li>
+                <li>Low</li>
+                <li>Okay</li>
+                <li>Good</li>
+                <li>Great</li>
+            </ul>
         </div>
 
         <div class="q8 question">
-            <label for="alternative_action">What could you do differently?</label>
+            <label for="alternative_action">What is your plan to move forward?</label>
             <textarea id="alternative_action" name="alternative_action" required><?= htmlspecialchars($entry['alternative_action']) ?></textarea>
         </div>
 
-        
+
 
         <div class="buttons">
             <a href="entries.php" class="btn">Cancel</a>
