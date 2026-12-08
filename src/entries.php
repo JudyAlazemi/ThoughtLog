@@ -60,7 +60,7 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
                 </div>
 
 <div class="entry-actions">
-    <a href="edit_entry.php?id=<?= $row['id'] ?>" class="btn btn-small">Edit</a>
+    <a href="edit_entry.php?id=<?= $row['id'] ?>" class="btn btn-small btn-edit">Edit</a>
     <form method="post" action="delete_entry.php" onsubmit="return confirm('Delete this entry?');">
         <input type="hidden" name="id" value="<?= $row['id'] ?>">
         <button type="submit" class="btn btn-small btn-delete">Delete</button>
