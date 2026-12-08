@@ -314,7 +314,6 @@ input[type="range"]::-moz-range-thumb {
     display: flex;
     gap: 1rem;
     margin-top: 1.5rem;
-    background: var(--base-color);
 }
 
 .entry-actions form {
@@ -325,6 +324,9 @@ input[type="range"]::-moz-range-thumb {
 .btn-small {
     padding: 0.4rem 1.2rem;
     font-size: 0.85rem;
+    background: var(--accent-color);
+    color: var(--base-color);
+    border-color: var(--base-color);
 }
 
 .btn-delete {
