@@ -354,6 +354,13 @@ input[type="range"]::-moz-range-thumb {
 
 /* ---- profile ---- */
 
+.container-profile {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
 .profile-wrapper {
     max-width: 700px;
     width: 100%;

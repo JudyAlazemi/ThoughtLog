@@ -31,7 +31,7 @@ $joined = date('F j, Y', strtotime($user['created_at']));
 
 <?php include 'nav.php'; ?>
 
-<div class="container-dashboard">
+<div class="container-profile">
     <div class="profile-wrapper">
         <h1>Your profile</h1>
 
