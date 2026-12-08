@@ -6,7 +6,8 @@ DROP TABLE IF EXISTS users;
 CREATE TABLE users (
     id   INT AUTO_INCREMENT PRIMARY KEY,
     user VARCHAR(50) NOT NULL,
-    pass VARCHAR(50) NOT NULL
+    pass VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 INSERT INTO users (user, pass) VALUES ('John', 'bishnu');
