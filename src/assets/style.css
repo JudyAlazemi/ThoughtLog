@@ -353,3 +353,41 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ---- profile ---- */
+
+.profile-wrapper {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+
+.profile-wrapper h1 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.profile-greeting {
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.btn-wide {
+    width: 100%;
+    padding: 1rem;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent-color);
+}
+
+.joined-text {
+    color: var(--accent-color);
+}
