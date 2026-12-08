@@ -314,6 +314,7 @@ input[type="range"]::-moz-range-thumb {
     display: flex;
     gap: 1rem;
     margin-top: 1.5rem;
+    background: var(--base-color);
 }
 
 .entry-actions form {
@@ -332,14 +333,14 @@ input[type="range"]::-moz-range-thumb {
     border-color: #c0392b;
 }
 
-body {
+.body-entries {
     min-height: 100vh;
     margin: 0;
     display: flex;
     flex-direction: column;
 }
 
-.container-dashboard {
+.container-entries {
     flex: 1;
     display: flex;
     justify-content: center;

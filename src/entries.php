@@ -18,10 +18,10 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     <title>Past Entries</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="body-entries">
 
 <?php include 'nav.php'; ?>
-<div class="container-dashboard">
+<div class="container-entries">
     <div class="entries-wrapper">
         <h1>Past entries</h1>
 
