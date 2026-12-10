@@ -6,10 +6,26 @@ $pdo = get_db();
 // INSECURE (IDOR): trusts the user id from the URL instead of the session
 $user_id = $_GET['user_id'] ?? 1;
 
-// INSECURE (SQL injection): the URL value goes straight into the query
-$sql = "SELECT * FROM entries WHERE user_id = $user_id ORDER BY created_at DESC";
-$rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-?> 
+$search = trim($_GET['q'] ?? '');
+
+// INSECURE (SQL injection): $user_id goes straight into the query string
+$sql = "SELECT * FROM entries WHERE user_id = $user_id";
+$params = [];
+
+if ($search !== '') {
+    $sql .= " AND (situation LIKE ? OR thought LIKE ? OR facts_for LIKE ?
+              OR facts_against LIKE ? OR bigger_picture LIKE ? OR alternative_action LIKE ?)";
+    $like = '%' . $search . '%';
+    $params = array_fill(0, 6, $like);
+}
+
+$sql .= " ORDER BY created_at DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,10 +42,18 @@ $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         <h1>Past entries</h1>
 
         <?php if (empty($rows)): ?>
-            <p>No entries yet.</p>
+           <p><?= $search !== '' ? 'No entries match "' . htmlspecialchars($search) . '".' : 'No entries yet.' ?></p>
         <?php endif; ?>
 
         <?php $total = count($rows); ?>
+
+        <form method="get" action="entries.php" class="search-form">
+    <input type="hidden" name="user_id" value="<?= htmlspecialchars($user_id) ?>">
+    <input type="text" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="Search entries...">
+    <button type="submit" class="btn btn-small">Search</button>
+        </form>
+
+
         <?php foreach ($rows as $index => $row): ?>
             <details class="entry">
 
