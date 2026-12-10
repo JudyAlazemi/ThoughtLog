@@ -45,6 +45,10 @@ $joined = date('F j, Y', strtotime($user['created_at']));
             <a href="entries.php" class="btn btn-wide btn-outline">View past entries</a>
         </div>
 
+        <p class="profile-logout">
+            <a href="logout.php" class="btn btn-logout">Log out</a>
+        </p>    
+
         <p class="joined-text">joined <?= $joined ?>.</p>
     </div>
 </div>
