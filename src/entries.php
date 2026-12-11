@@ -3,7 +3,8 @@ session_start();
 require 'db.php';
 $pdo = get_db();
 
-// INSECURE (IDOR): trusts the user id from the URL instead of the session
+// IDOR vulnerability: user_id is taken from GET parameters without validation
+
 $user_id = $_GET['user_id'] ?? 1;
 
 $search = trim($_GET['q'] ?? '');
