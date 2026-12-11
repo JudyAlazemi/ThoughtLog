@@ -31,7 +31,7 @@
         <button type="submit" class="btn" >Log in</button>  
     </form>
   
-    <p><a href="register.php">sing up</a></p>
+    <p><a href="register.php">sign up</a></p>
     
 </body>
 </html>
