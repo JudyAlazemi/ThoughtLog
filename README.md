@@ -1,11 +1,11 @@
 # ThoughtLog Web App 
 
 ## Group 2
-Group name: ThoughtLog
+    Group name: ThoughtLog
 
-Group members: 
-    HASSAN MOHAMMED     230075823
-    JUDY ALAZEMI        240006112 
+    Group members: 
+        HASSAN MOHAMMED     230075823
+        JUDY ALAZEMI        240006112 
 
 ## Table of contents
 1. Project Overview

@@ -7,26 +7,30 @@ $user_id = $_SESSION['user_id'];
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $situation          = $_POST['situation'];
+    $situation          = trim($_POST['situation']);
     $mood_before        = $_POST['mood_before'];
-    $thought            = $_POST['thought'];
-    $facts_for          = $_POST['facts_for'];
-    $facts_against      = $_POST['facts_against'];
-    $bigger_picture     = $_POST['bigger_picture'];
+    $thought            = trim($_POST['thought']);
+    $facts_for          = trim($_POST['facts_for']);
+    $facts_against      = trim($_POST['facts_against']);
+    $bigger_picture     = trim($_POST['bigger_picture']);
     $mood_after         = $_POST['mood_after'];
-    $alternative_action = $_POST['alternative_action'];
+    $alternative_action = trim($_POST['alternative_action']);
     $is_draft           = 0;
 
-    $sql = "INSERT INTO entries
-            (user_id, situation, mood_before, thought, facts_for, facts_against,
-             bigger_picture, mood_after, alternative_action, is_draft)
-            VALUES
-            ($user_id, '$situation', $mood_before, '$thought', '$facts_for', '$facts_against',
-             '$bigger_picture', $mood_after, '$alternative_action', $is_draft)";
+    if ($situation === '' || $thought === '' || $facts_for === '' || $facts_against === '' || $bigger_picture === '' || $alternative_action === '') {
+        $message = "Please fill in all fields before submitting.";
+    } else {
+        $sql = "INSERT INTO entries
+                (user_id, situation, mood_before, thought, facts_for, facts_against,
+                 bigger_picture, mood_after, alternative_action, is_draft)
+                VALUES
+                ($user_id, '$situation', $mood_before, '$thought', '$facts_for', '$facts_against',
+                 '$bigger_picture', $mood_after, '$alternative_action', $is_draft)";
 
-    $pdo->exec($sql);
-
-    $message = "Entry saved.";
+        $pdo->exec($sql);
+        $message = "Entry saved.";
+        $situation = $thought = $facts_for = $facts_against = $bigger_picture = $alternative_action = '';
+    }
 }
 ?>
 
@@ -55,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="q1">    
             <label for="situation">What Happened?</label>
-            <textarea id="situation" name="situation" placeholder="Describe the situation that triggered your thoughts..."></textarea>
+            <textarea id="situation" name="situation" required placeholder="Describe the situation that triggered your thoughts..."></textarea>
         </div>
 
         <div class="q2">
@@ -75,17 +79,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
          <div class="q3">    
             <label for="thought">What went through your mind?</label>
-            <textarea id="thought" name="thought" placeholder="Describe your response to the situation..."></textarea>
+            <textarea id="thought" name="thought" required placeholder="Describe your response to the situation..."></textarea>
         </div>
 
         <div class="q4">    
             <label for="facts_for">What facts do you have that support the unhelpful thought?</label>
-            <textarea id="facts_for" name="facts_for" placeholder="Describe the evidence for your unhelpful thought..."></textarea>
+            <textarea id="facts_for" name="facts_for" required placeholder="Describe the evidence for your unhelpful thought..."></textarea>
         </div>
 
         <div class="q5">    
             <label for="facts_against">What facts do you have that contradict the unhelpful thought?</label>
-            <textarea id="facts_against" name="facts_against" placeholder="Describe the evidence against your unhelpful thought..."></textarea>
+            <textarea id="facts_against" name="facts_against" required   placeholder="Describe the evidence against your unhelpful thought..."></textarea>
         </div>
 
         <div class="form-comment">
@@ -94,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="q6">    
             <label for="bigger_picture">What is a more balanced thought?</label>
-            <textarea id="bigger_picture" name="bigger_picture" placeholder="Describe a more balanced perspective..."></textarea>
+            <textarea id="bigger_picture" name="bigger_picture" required placeholder="Describe a more balanced perspective..."></textarea>
         </div>
 
         <div class="q7">    
@@ -114,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="q8">    
                 <label for="alternative_action">What is your plan to move forward?</label>
-                <textarea id="alternative_action" name="alternative_action" placeholder="Describe your next steps..."></textarea>
+                <textarea id="alternative_action" name="alternative_action" required placeholder="Describe your next steps..."></textarea>
             </div>
 
           <div class="buttons">

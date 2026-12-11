@@ -210,6 +210,7 @@ input[type="range"]::-moz-range-thumb {
     text-decoration: none;
 }
 
+
 /* ---- Menu dropdown (shared) ---- */
 
 .menu-container {
@@ -257,14 +258,12 @@ input[type="range"]::-moz-range-thumb {
     max-width: 700px;
     width: 100%;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
 }
 
 .entries-wrapper h1 {
     margin-bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 700px;
 }
 
 .entry {
@@ -309,5 +308,119 @@ input[type="range"]::-moz-range-thumb {
     text-align: center;
     margin-top: auto;
     padding-top: 2rem;
+    color: var(--accent-color);
+}
+
+.entry-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+.entry-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.btn-small {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+}
+
+.entry-actions a.btn-edit {
+    background: transparent;
+    color: var(--base-color);
+    border: 2px solid var(--base-color);
+}
+
+.btn-delete {
+    background: #c0392b;
+    color: var(--base-color);
+    border-color: #c0392b;
+}
+
+.body-entries {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.container-entries {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search-form {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 1px solid #8fb4d9;
+    border-radius: 999px;
+    font-family: inherit;
+}
+
+/* ---- profile ---- */
+
+.container-profile {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.profile-wrapper {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+
+.profile-wrapper h1 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.profile-greeting {
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.btn-wide {
+    width: 100%;
+    padding: 1rem;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent-color);
+}
+
+.profile-logout {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.btn-logout {
+    background: var(--primary-color);
+    color: var(--base-color);
+    border-color: var(--primary-color);
+}
+
+.joined-text {
     color: var(--accent-color);
 }
