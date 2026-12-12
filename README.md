@@ -84,6 +84,8 @@ A seeded test user is available:
 
 - setup.sql
 
+'attack-poc/csrf.html' is not part of ThoughtLog:
 
-
-
+     it simulates a malicious third-party page used to demonstrate the CSRF vulnerability in profile_email_vuln.php. 
+     
+    It must be opened directly from disk (file://), not served by the app.
