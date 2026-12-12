@@ -8,7 +8,8 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-$user_id = $_SESSION['user_id'];
+// INSECURE (IDOR): trusts the user id from the URL instead of the session
+$user_id = $_GET['user_id'] ?? $_SESSION['user_id'];
 
 $stmt = $pdo->prepare("SELECT user, created_at FROM users WHERE id = ?");
 $stmt->execute([$user_id]);
@@ -42,8 +43,7 @@ $joined = date('F j, Y', strtotime($user['created_at']));
 
         <div class="profile-actions">
             <a href="dashboard.php" class="btn btn-wide">Log entry &rarr;</a>
-            <a href="entries.php" class="btn btn-wide btn-outline">View past entries</a>
-        </div>
+            <a href="entries.php?user_id=<?= htmlspecialchars($user_id) ?>" class="btn btn-wide btn-outline">View past entries</a>        </div>
 
         <p class="profile-logout">
             <a href="logout.php" class="btn btn-logout">Log out</a>

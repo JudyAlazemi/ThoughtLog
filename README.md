@@ -84,6 +84,3 @@ A seeded test user is available:
 
 - setup.sql
 
-
-
-

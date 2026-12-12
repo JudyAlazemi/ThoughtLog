@@ -424,3 +424,32 @@ input[type="range"]::-moz-range-thumb {
 .joined-text {
     color: var(--accent-color);
 }
+
+/* hassans pages */
+
+.hassans-page-centerer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.hassans-page-centerer form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+}
+
+.hassans-page-centerer input {
+    padding: 10px;
+    border: 1px solid #8fb4d9;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.hassans-page-centerer button {
+    margin-top: 15px;
+}
