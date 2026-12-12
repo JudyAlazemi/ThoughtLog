@@ -8,7 +8,6 @@ CREATE TABLE users (
     user VARCHAR(50) NOT NULL,
     pass VARCHAR(50) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    contact_email VARCHAR(255) NULL
 );
 
 INSERT INTO users (user, pass) VALUES ('John', 'bishnu');
