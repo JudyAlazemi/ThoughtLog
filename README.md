@@ -22,6 +22,8 @@
 ## Project Overview
 ThoughtLog is web app developed as part of the CS3SP group project.
 
+insecure/ contains the vulnerable version of every page for comparison against src/. It is not a runnable copy — the Docker build only serves src/
+
 ## Prerequisites
 - Docker Desktop installed and running
 
