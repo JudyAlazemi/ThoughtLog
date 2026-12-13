@@ -40,7 +40,7 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
     </form>
     
   
-    <p><a href="register.php">sing up</a></p>
+    <p><a href="register.php">sign up</a></p>
     
 </body>
 </html>
