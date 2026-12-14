@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../../src/db.php';
+require __DIR__ . '/db.php';
 $pdo = get_db();
 
 $pass = 0;
