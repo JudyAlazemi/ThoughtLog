@@ -1,5 +1,11 @@
 <?php
+
 session_start();
+header("X-Frame-Options: DENY");
+header("X-Content-Type-Options: nosniff");
+header("Referrer-Policy: no-referrer");
+
+
 
 if (empty($_SESSION['user'])) {
     header('Location: index.php');
@@ -16,7 +22,7 @@ if (empty($_SESSION['user'])) {
     </style>
 </head>
 <body>
-    <h1>Welcome, <?= $_SESSION['user'] ?>!</h1>
+    <h1>Welcome, <?= htmlspecialchars($_SESSION['user'], ENT_QUOTES, 'UTF-8') ?>!</h1>
     <p>You're logged in.</p>
     <p><a href="logout.php">Log out</a></p>
 </body>

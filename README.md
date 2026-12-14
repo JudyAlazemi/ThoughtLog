@@ -1,11 +1,11 @@
 # ThoughtLog Web App 
 
 ## Group 2
-Group name: ThoughtLog
+    Group name: ThoughtLog
 
-Group members: 
-    HASSAN MOHAMMED     230075823
-    JUDY ALAZEMI        240006112 
+    Group members: 
+        HASSAN MOHAMMED     230075823
+        JUDY ALAZEMI        240006112 
 
 ## Table of contents
 1. Project Overview
@@ -21,6 +21,8 @@ Group members:
 
 ## Project Overview
 ThoughtLog is web app developed as part of the CS3SP group project.
+
+insecure/ contains the vulnerable version of every page for comparison against src/. It is not a runnable copy — the Docker build only serves src/
 
 ## Prerequisites
 - Docker Desktop installed and running
@@ -83,7 +85,4 @@ A seeded test user is available:
 - style.css
 
 - setup.sql
-
-
-
 

@@ -1,7 +1,7 @@
 <header>
     <nav>
         <ul class="navbar">
-            <li><img src="assets/images/logo.png" id="logo" alt="Thought Log logo" /></li>
+            <li><a href="dashboard.php"><img src="assets/images/logo.png" id="logo" alt="Thought Log logo" /></a></li>
             <li class="menu-container">
                 <img src="assets/images/menu.png" id="menu" alt="Menu button" />
                 <ul id="menu-dropdown" class="menu-dropdown">
