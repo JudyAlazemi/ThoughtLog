@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Register page welcome</title>
+    <title>Register oage welcome</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="hassans-page-centerer">
