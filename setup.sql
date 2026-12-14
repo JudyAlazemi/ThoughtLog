@@ -1,16 +1,9 @@
--- Paste this into phpMyAdmin (http://localhost:8081) → app_db → SQL tab → Go.
--- Safe to re-run any time — drops and recreates the table from scratch.
-
-DROP TABLE IF EXISTS users;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id   INT AUTO_INCREMENT PRIMARY KEY,
     user VARCHAR(50) NOT NULL,
-    pass VARCHAR(50) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    pass VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
-INSERT INTO users (user, pass) VALUES ('John', 'bishnu');
 
 -- Entries table for the Thought Log dashboard (dashboard.php / entries.php)
 
@@ -28,3 +21,13 @@ CREATE TABLE IF NOT EXISTS entries (
     is_draft TINYINT(1) DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+SET @widen_pass = IF(EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'users'
+      AND column_name = 'pass' AND data_type = 'varchar'
+      AND character_maximum_length < 255
+), 'ALTER TABLE users MODIFY COLUMN pass VARCHAR(255) NOT NULL', 'SELECT 1');
+PREPARE migrate_pass FROM @widen_pass;
+EXECUTE migrate_pass;
+DEALLOCATE PREPARE migrate_pass;
