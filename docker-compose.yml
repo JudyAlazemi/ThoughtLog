@@ -2,18 +2,18 @@ services:
   web:
     build: ./web
     volumes:
-      - ./src:/var/www/html
+    - ./src:/var/www/html
     ports:
-      - "127.0.0.1:8087:80"
+    - 127.0.0.1:8087:80
     environment:
       DB_HOST: db
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
     depends_on:
-      - db
+      auth-schema:
+        condition: service_completed_successfully
     restart: unless-stopped
-
   db:
     image: mariadb:11
     environment:
@@ -22,10 +22,18 @@ services:
       MARIADB_USER: ${DB_USER}
       MARIADB_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - db_data:/var/lib/mysql
-      - ./setup.sql:/docker-entrypoint-initdb.d/setup.sql:ro
+    - db_data:/var/lib/mysql
+    - ./setup.sql:/docker-entrypoint-initdb.d/setup.sql:ro
     restart: unless-stopped
-
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 3s
+      timeout: 5s
+      retries: 40
   phpmyadmin:
     image: phpmyadmin:5
     environment:
@@ -33,9 +41,25 @@ services:
       PMA_USER: ${DB_USER}
       PMA_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "127.0.0.1:8086:80"
+    - 127.0.0.1:8086:80
     depends_on:
-      - db
-
+    - db
+  auth-schema:
+    image: mariadb:11
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_PWD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+    volumes:
+    - ./setup.sql:/migration.sql:ro
+    entrypoint:
+    - /bin/sh
+    - -ec
+    command:
+    - exec mariadb --host=db --user="$${DB_USER}" --database="$${DB_NAME}" < /migration.sql
+    restart: 'no'
 volumes:
-  db_data:
+  db_data: null
